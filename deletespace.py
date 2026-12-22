@@ -25,6 +25,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+__version__ = "1.0.0"
+
 # Encodings tried when --encoding is not given. Files saved by old Notepad
 # versions on a Turkish Windows are cp1254 ("ANSI"), not UTF-8.
 FALLBACK_ENCODING = "cp1254"
@@ -192,9 +194,11 @@ def main(argv: list[str] | None = None) -> int:
     what.add_argument("--tabs", dest="mode", action="store_const", const="tabs", help="only remove tabs")
     parser.set_defaults(mode="spaces")
     parser.add_argument("--invisible", action="store_true",
-                        help="also handle non-breaking spaces and zero-width characters (common in text copied from Word or the web)")
+                        help="also handle non-breaking spaces and zero-width characters "
+                             "(common in text copied from Word or the web)")
     parser.add_argument("--encoding", help="the files' encoding, e.g. utf-8 or cp1254 (default: detected per file)")
     parser.add_argument("-q", "--quiet", action="store_true", help="only print errors")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     args = parser.parse_args(argv)
 
     inputs = expand_inputs(args.inputs)

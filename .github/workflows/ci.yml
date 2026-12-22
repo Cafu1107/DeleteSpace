@@ -24,7 +24,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest, macos-latest]
-        python: ["3.9", "3.12", "3.14"]
+        python: ["3.12", "3.14"]
+        include:
+          # Current Ubuntu and macOS runners no longer offer Python 3.9.
+          - { os: windows-latest, python: "3.9" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7

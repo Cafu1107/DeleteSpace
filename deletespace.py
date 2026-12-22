@@ -6,6 +6,8 @@ Examples:
     python deletespace.py notes.txt --all           -> also removes tabs and line breaks
 """
 
+from __future__ import annotations
+
 import argparse
 import re
 import sys

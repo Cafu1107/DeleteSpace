@@ -19,6 +19,7 @@ jobs:
       - run: pip install ruff
       - run: ruff check .
 
+  # macOS has its own workflow, macos.yml: its runners are often full, which failed the whole run.
   test:
     strategy:
       fail-fast: false
@@ -28,11 +29,7 @@ jobs:
         include:
           # Current Ubuntu and macOS runners no longer offer Python 3.9.
           - { os: windows-latest, python: "3.9" }
-          # Intel, because the arm64 macOS runners are often full and the job is cancelled after 15 minutes.
-          # Optional, so a missing runner does not fail the whole run.
-          - { os: macos-15-intel, python: "3.12", optional: true }
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.optional || false }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

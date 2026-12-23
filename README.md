@@ -1,6 +1,6 @@
 # DeleteSpace
 
-[![CI](https://github.com/Cafu1107/DeleteSpace/actions/workflows/ci.yml/badge.svg)](https://github.com/Cafu1107/DeleteSpace/actions/workflows/ci.yml)
+[![CI](https://github.com/cankaragoz11/DeleteSpace/actions/workflows/ci.yml/badge.svg)](https://github.com/cankaragoz11/DeleteSpace/actions/workflows/ci.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB)
 ![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
 
@@ -22,7 +22,7 @@ You need Python 3.9 or newer. Nothing else.
 **As a command:** with [pipx](https://pipx.pypa.io/) you get a `deletespace` command that works in any folder:
 
 ```bash
-pipx install git+https://github.com/Cafu1107/DeleteSpace
+pipx install git+https://github.com/cankaragoz11/DeleteSpace
 deletespace --version
 ```
 

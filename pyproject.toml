@@ -9,7 +9,7 @@ description = "Remove spaces, tabs and invisible characters from text files"
 readme = "README.md"
 license = "GPL-3.0-only"
 requires-python = ">=3.9"
-authors = [{ name = "Cafu1107" }]
+authors = [{ name = "cankaragoz11" }]
 keywords = ["whitespace", "text", "cli", "spaces", "nbsp"]
 classifiers = [
     "Environment :: Console",
@@ -20,8 +20,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Cafu1107/DeleteSpace"
-Issues = "https://github.com/Cafu1107/DeleteSpace/issues"
+Homepage = "https://github.com/cankaragoz11/DeleteSpace"
+Issues = "https://github.com/cankaragoz11/DeleteSpace/issues"
 
 [project.scripts]
 deletespace = "deletespace:main"

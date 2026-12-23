@@ -23,15 +23,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
         python: ["3.12", "3.14"]
-        exclude:
-          # One macOS job is enough, and a second one tends to wait for a free macOS runner until it is cancelled.
-          - { os: macos-latest, python: "3.14" }
         include:
           # Current Ubuntu and macOS runners no longer offer Python 3.9.
           - { os: windows-latest, python: "3.9" }
+          # Intel, because the arm64 macOS runners are often full and the job is cancelled after 15 minutes.
+          # Optional, so a missing runner does not fail the whole run.
+          - { os: macos-15-intel, python: "3.12", optional: true }
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.optional || false }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

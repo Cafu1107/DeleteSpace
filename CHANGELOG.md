@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] - planned as 1.0.0
+## [1.0.0] - 2026-12-23
 
 ### Added
 - `--trim`, `--collapse` and `--tabs` modes, and `--invisible` for no-break and zero-width spaces.
